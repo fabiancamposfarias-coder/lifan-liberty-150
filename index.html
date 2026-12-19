@@ -3,115 +3,1262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10251f">
+<meta name="theme-color" content="#0d1217">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Lifan 150">
+<meta name="apple-mobile-web-app-title" content="MotoControl">
 <link rel="manifest" href="manifest.json">
-<title>Lifan Liberty 150</title>
+<title>MotoControl</title>
 <style>
-:root{--bg:#f3f6f5;--card:#fff;--ink:#17231f;--muted:#718078;--green:#19865e;--mint:#e7f7ef;--red:#d84b5b;--line:#e1e9e5;--navy:#10251f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:28px}
-header{background:var(--navy);color:#fff;padding:24px 18px 18px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800}.sub{color:#b7c9c0;font-size:14px;margin-top:4px}.pill{background:#d8f7e7;color:#176b4a;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700}
-nav{display:flex;gap:8px;padding:14px 14px 0}nav button{flex:1;border:0;border-radius:12px;background:#e6ece9;color:#53635b;padding:12px 5px;font-weight:700;font-size:13px}nav button.active{background:var(--green);color:#fff}
-main{max-width:700px;margin:auto;padding:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #183d2b08}
-h2{font-size:19px;margin:0 0 16px}h3{font-size:15px;margin:0 0 12px;color:#405047}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;color:#53635b;margin-bottom:6px}
-input,select{width:100%;border:1px solid var(--line);border-radius:13px;background:#f8faf9;padding:13px 12px;font:inherit;color:var(--ink);min-width:0}
-input:focus,select:focus{outline:2px solid #9cddbd;border-color:var(--green)}
-.section{background:#f5faf7;border:1px solid #dcebe2;padding:13px;border-radius:17px;margin:12px 0}
-.btn{border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{background:var(--green);color:#fff;width:100%}.secondary{background:#eaf3ee;color:#1b6949}.danger{background:#fff0f1;color:#b52c40}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#1b2e27;color:white;border-radius:17px;padding:14px}.stat small{display:block;color:#afc1b8;font-size:12px}.stat strong{display:block;font-size:22px;margin-top:7px}.stat.green strong{color:#71dfa8}.stat.red strong{color:#ff8792}
-.hint{font-size:12px;color:var(--muted);line-height:1.45}.entry{border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}.entryhead{display:flex;justify-content:space-between;gap:8px;font-weight:800}.tag{background:#eef3f0;border-radius:20px;padding:5px 9px;font-size:12px;color:#52635a}.entrygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f7f9f8;border-radius:12px;padding:10px;margin:12px 0;text-align:center}.entrygrid small{display:block;color:var(--muted);font-size:11px}.entrygrid b{display:block;margin-top:4px;font-size:14px}.actions{display:flex;gap:8px;justify-content:flex-end}.actions button{border:0;background:transparent;color:var(--green);font-weight:700;padding:8px}.empty{padding:25px 12px;text-align:center;color:var(--muted);background:#f7faf8;border-radius:14px}
-.hidden{display:none!important}.notice{background:#fff8e5;border:1px solid #f5df9c;border-radius:13px;padding:12px;color:#76511a;font-size:13px;line-height:1.45}
-@media(max-width:390px){.grid{gap:8px}.panel{padding:14px}.stat strong{font-size:19px}nav button{font-size:12px}}
+:root{
+  --bg:#0d1217;--bg-light:#f2f5f4;--card:#fff;--ink:#15201c;--muted:#64746c;
+  --orange:#ff6a00;--orange-2:#ff9636;--dark:#0c1116;--panel-dark:#151c24;
+  --green:#19865e;--mint:#e7f7ef;--red:#d84b5b;--line:#dce5e0
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-light);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:36px}
+
+.cover{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 78% 28%,rgba(255,106,0,.28),transparent 48%),
+             linear-gradient(145deg,#080b0f 0%,#121820 55%,#1a1410 100%);
+  color:#fff;padding:18px 18px 22px;border-radius:0 0 28px 28px;
+  box-shadow:0 12px 32px rgba(9,13,17,.28)
+}
+.cover-inner{max-width:820px;margin:0 auto;position:relative;z-index:2}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:rgba(255,106,0,.16);border:1px solid rgba(255,150,54,.45);color:#ffb36b;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.cover-stage{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;margin-top:10px}
+.cover-kicker{display:inline-flex;align-items:center;gap:8px;color:#ff9b42;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.cover-title{font-size:clamp(30px,5vw,44px);font-weight:950;letter-spacing:-.03em;line-height:1.02;margin:6px 0 8px}
+.cover-title span{color:var(--orange-2)}
+.cover-sub{color:#c9d3dc;font-size:14px;max-width:42ch;margin:0}
+.cover-art{
+  width:100%;height:190px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.35));
+  display:block;box-shadow:inset 0 0 36px rgba(255,106,0,.12)
+}
+
+.hero-controls{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;margin-top:14px}
+.hero-controls select{background:rgba(13,18,23,.78);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 11px;font-size:13px;font-weight:700}
+.hero-controls select option{color:#15201c;background:#fff}
+.active-bike-bar{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,150,54,.24);border-radius:14px;padding:10px 13px;font-size:13px;flex-wrap:wrap}
+.active-bike-bar strong{color:#ff9b42}
+.mini-btn{border:1px solid rgba(255,150,54,.5);background:rgba(255,106,0,.18);color:#ffd2a6;border-radius:10px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer}
+
+nav{max-width:820px;margin:14px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav button{border:0;border-radius:13px;background:#e4eae7;color:#485951;padding:12px 6px;font-weight:800;font-size:13px;cursor:pointer;transition:.15s}
+nav button.active{background:linear-gradient(135deg,#e85d04,#ff7b00);color:#fff;box-shadow:0 6px 16px rgba(255,106,0,.28)}
+main{max-width:820px;margin:0 auto;padding:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(24,61,43,.05)}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 10px;color:#3d4e45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:#4f6058;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:#f8faf9;padding:12px;font:inherit;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,106,0,.35);border-color:var(--orange)}
+.section{background:#f6f9f8;border:1px solid #dce5e0;padding:13px;border-radius:17px;margin:12px 0}
+.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary{background:linear-gradient(135deg,#e85d04,#ff7b00);color:#fff;width:100%}
+.secondary{background:#eaf3ee;color:#1b6949}
+.danger{background:#fff0f1;color:#b52c40}
+.ghost{background:#f2f5f3;color:#384940}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#121820;color:#fff;border-radius:17px;padding:14px;border:1px solid rgba(255,150,54,.16)}
+.stat small{display:block;color:#a8b6c4;font-size:12px}
+.stat strong{display:block;font-size:19px;margin-top:6px;word-break:break-word;line-height:1.3}
+.stat.green strong{color:#6ce0a5}
+.stat.red strong{color:#ff8792}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:6px 0 0}
+.entry,.bike-card{border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0;background:#fff}
+.bike-card.active-bike{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,106,0,.16)}
+.entryhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap}
+.tag{background:#eef3f0;border-radius:20px;padding:5px 10px;font-size:12px;color:#485950;font-weight:700}
+.tag.ok{background:#fff0e3;color:#b84b00}
+.entrygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f7f9f8;border-radius:12px;padding:10px;margin:12px 0;text-align:center}
+.entrygrid small{display:block;color:var(--muted);font-size:11px}
+.entrygrid b{display:block;margin-top:4px;font-size:14px}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.actions button{border:0;background:transparent;color:#c85200;font-weight:800;padding:7px 9px;cursor:pointer;border-radius:9px}
+.actions button.del{color:#c43b4c}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);background:#f7faf8;border-radius:14px}
+.hidden{display:none!important}
+.notice{background:#fff6eb;border:1px solid #ffd5a6;border-radius:14px;padding:13px;color:#7a4308;font-size:13px;line-height:1.5;margin-top:12px}
+.catalog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px;max-height:240px;overflow:auto}
+.catalog-item{border:1px solid var(--line);background:#f8faf9;border-radius:12px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.catalog-item:hover{border-color:var(--orange);background:#fff5eb}
+.catalog-item strong{font-size:13px}
+.catalog-item span{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0d1217;border:1px solid rgba(255,150,54,.45);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:999;max-width:92vw;text-align:center}
+
+@media(max-width:680px){
+  .cover-stage{grid-template-columns:1fr}
+  .cover-art{height:165px}
+  .hero-controls{grid-template-columns:1fr}
+  nav{grid-template-columns:repeat(2,1fr)}
+  .grid,.grid-3{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  .panel{padding:14px}
+  .stat strong{font-size:17px}
+}
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">🛵 Lifan Liberty 150</div><div class="sub">Control de bencina & Uber Eats</div></div><span class="pill">● Activo</span></div></header>
-<nav><button class="active" data-tab="registro">⛽ Registrar</button><button data-tab="historial">📊 Historial</button><button data-tab="resumen">💰 Resumen</button></nav>
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-kicker">
+        <span style="width:8px;height:8px;border-radius:50%;background:#ff7b00;display:inline-block"></span>
+        <span data-i18n="kicker">TELEMETRÍA · MANTENCIÓN · RENDIMIENTO</span>
+      </div>
+      <span class="pill" id="statusPill">● Activo</span>
+    </div>
+
+    <div class="cover-stage">
+      <div>
+        <h1 class="cover-title" data-i18n="appName">Moto<span>Control</span></h1>
+        <p class="cover-sub" data-i18n="appSubtitle">Control universal de combustible, mantención y jornada</p>
+      </div>
+
+      <svg class="cover-art" viewBox="0 0 420 200" role="img" aria-label="MotoControl">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#141b24"/>
+            <stop offset="100%" stop-color="#090c10"/>
+          </linearGradient>
+          <linearGradient id="motoBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff5e00"/>
+            <stop offset="65%" stop-color="#ff9429"/>
+            <stop offset="100%" stop-color="#ffd199"/>
+          </linearGradient>
+          <radialGradient id="glowOrange" cx="72%" cy="45%" r="48%">
+            <stop offset="0%" stop-color="#ff6a00" stop-opacity=".42"/>
+            <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="420" height="200" fill="url(#bgGrad)"/>
+        <rect width="420" height="200" fill="url(#glowOrange)"/>
+        <g stroke="#ffffff" stroke-opacity=".06" stroke-width="1">
+          <path d="M0 40H420M0 80H420M0 120H420M0 160H420M70 0V200M140 0V200M210 0V200M280 0V200M350 0V200"/>
+        </g>
+        <path d="M22 152H120M38 166H155M255 162H395" stroke="#ff7b00" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(338,56)">
+          <circle r="34" fill="#0e1319" stroke="#ff8c24" stroke-width="2.6"/>
+          <circle r="27" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="3 5" stroke-width="2"/>
+          <path d="M0-22V0L16 10" stroke="#ffb36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle r="3.5" fill="#ff6a00"/>
+          <path d="M-8-40H8M0-40V-34" stroke="#ff8c24" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(82,58) rotate(-28)" opacity=".92">
+          <path d="M-38-6H22a13 13 0 1 1 0 12H-38a13 13 0 1 1 0-12Z" fill="#232c37" stroke="#ff9429" stroke-width="2"/>
+          <circle cx="-38" cy="0" r="5" fill="#0e1319"/>
+          <circle cx="22" cy="0" r="5" fill="#0e1319"/>
+        </g>
+        <g transform="translate(46,24)">
+          <circle cx="72" cy="122" r="34" fill="#0c1015" stroke="#cbd5e1" stroke-width="5"/>
+          <circle cx="72" cy="122" r="18" fill="none" stroke="#ff7b00" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <circle cx="256" cy="122" r="34" fill="#0c1015" stroke="#cbd5e1" stroke-width="5"/>
+          <circle cx="256" cy="122" r="18" fill="none" stroke="#ff7b00" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <path d="M72 122L144 114L198 68L256 122M216 32L256 122" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M98 92L142 64L196 54L246 72L224 98L165 106L114 106Z" fill="url(#motoBody)"/>
+          <path d="M66 76L112 72L136 86L78 92Z" fill="#1e293b"/>
+          <path d="M238 66L268 74L248 86Z" fill="#fff7ed"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-controls">
+      <select id="headerBikeSelect" data-i18n-aria="ariaBikeSelect"></select>
+      <select id="langSelect" data-i18n-aria="ariaLangSelect">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+        <option value="fr">Français</option>
+      </select>
+      <select id="regionSelect" data-i18n-aria="ariaRegionSelect">
+        <option value="CL"></option>
+        <option value="US"></option>
+        <option value="GB"></option>
+        <option value="BR"></option>
+        <option value="EU"></option>
+      </select>
+    </div>
+
+    <div class="active-bike-bar">
+      <div><span data-i18n="activeBikeLabel">Moto activa:</span> <strong id="activeBikeSummary">—</strong></div>
+      <button type="button" class="mini-btn" id="openBikesBtn" data-i18n="manageBikes">Gestionar motos</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button type="button" class="active" data-tab="registro" data-i18n="tabRegister">⛽ Registrar</button>
+  <button type="button" data-tab="historial" data-i18n="tabHistory">📊 Historial</button>
+  <button type="button" data-tab="resumen" data-i18n="tabSummary">💰 Resumen</button>
+  <button type="button" data-tab="motos" data-i18n="tabBikes">🔧 Mis motos</button>
+</nav>
+
 <main>
-<section id="registro">
-<div class="panel">
-<h2>📝 Registro de jornada</h2>
-<form id="entryForm">
-<input type="hidden" id="editId">
-<div class="grid">
-<div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div>
-<div class="field"><label for="type">Tipo de uso</label><select id="type"><option>Uber Eats / Delivery</option><option>Uso personal</option><option>Otro trabajo</option></select></div>
-</div>
-<div class="section">
-<h3>Distancia recorrida (odómetro)</h3>
-<div class="grid">
-<div class="field"><label for="kmStart">Km inicial</label><input id="kmStart" type="number" min="0" step="0.1" placeholder="Ej. 15250" required></div>
-<div class="field"><label for="kmEnd">Km final</label><input id="kmEnd" type="number" min="0" step="0.1" placeholder="Ej. 15306" required></div>
-</div></div>
-<div class="grid">
-<div class="field"><label for="fuelCost">Bencina gastada ($)</label><input id="fuelCost" type="number" min="0" step="1" placeholder="Ej. 6000" required></div>
-<div class="field"><label for="liters">Litros cargados (L)</label><input id="liters" type="number" min="0" step="0.01" placeholder="Ej. 4.5"></div>
-</div>
-<div class="field"><label for="priceL">Precio por litro ($/L), si no sabes los litros</label><input id="priceL" type="number" min="0" step="1" placeholder="Ej. 1333"></div>
-<div class="section">
-<h3>🛵 Datos de la jornada (delivery)</h3>
-<div class="grid">
-<div class="field"><label for="earnings">Ganancia bruta ($)</label><input id="earnings" type="number" min="0" step="1" placeholder="Ej. 33976"></div>
-<div class="field"><label for="hours">Horas conectado</label><input id="hours" type="number" min="0" step="0.25" placeholder="Ej. 5"></div>
-</div></div>
-<div class="field"><label for="notes">Observaciones (opcional)</label><input id="notes" maxlength="180" placeholder="Ej. 5 horas después del trabajo, tráfico..."></div>
-<button class="btn primary" type="submit" id="saveBtn">Guardar jornada</button>
-<p class="hint">Consejo: para medir el rendimiento con más precisión, registra el consumo usando el mismo criterio de llenado del estanque. La app calcula los datos con los litros que ingreses.</p>
-</form></div></section>
-<section id="historial" class="hidden">
-<div class="panel"><h2>📊 Resumen acumulado</h2><div class="cards">
-<div class="stat red"><small>Total bencina registrada</small><strong id="totalFuel">$0</strong></div>
-<div class="stat green"><small>Ganancia neta delivery</small><strong id="totalNet">$0</strong></div>
-<div class="stat"><small>Distancia registrada</small><strong id="totalKm">0 km</strong></div>
-<div class="stat"><small>Rendimiento promedio</small><strong id="avgKmL">—</strong></div>
-</div><div class="row" style="margin-top:14px"><button class="btn secondary" id="export">⬇ Exportar CSV</button><button class="btn danger" id="backup">Copia JSON</button></div></div>
-<div class="panel"><h2>Historial de jornadas</h2><div id="entries"></div></div>
-</section>
-<section id="resumen" class="hidden">
-<div class="panel"><h2>💰 ¿Está siendo rentable?</h2><div class="cards">
-<div class="stat green"><small>Ganancia neta por hora</small><strong id="netHour">$0</strong></div>
-<div class="stat"><small>Costo promedio por km</small><strong id="costKm">$0</strong></div>
-<div class="stat"><small>Ganancia bruta</small><strong id="gross">$0</strong></div>
-<div class="stat red"><small>Gasto en bencina</small><strong id="fuelSum">$0</strong></div>
-</div><p class="hint" style="margin-top:14px">La ganancia neta aquí descuenta únicamente la bencina registrada. Todavía no descuenta aceite, mantenciones, neumáticos ni desgaste.</p></div>
-<div class="notice">🔒 Tus registros se guardan en este navegador del iPhone. No se envían a una cuenta ni a un servidor. Exporta una copia periódicamente y antes de cambiar de teléfono.</div>
-</section>
+  <section id="registro">
+    <div class="panel">
+      <h2 data-i18n="logTitle">📝 Registro de jornada</h2>
+      <div id="editNotice" class="notice hidden" style="margin:0 0 12px"></div>
+      <form id="entryForm">
+        <input type="hidden" id="editId">
+        <input type="hidden" id="editOriginalCurrency">
+        <div class="grid">
+          <div class="field">
+            <label for="date" data-i18n="dateLabel">Fecha</label>
+            <input id="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="type" data-i18n="typeLabel">Tipo de uso</label>
+            <select id="type">
+              <option value="delivery" data-i18n="typeDelivery">Uber Eats / Delivery</option>
+              <option value="personal" data-i18n="typePersonal">Uso personal</option>
+              <option value="work" data-i18n="typeWork">Otro trabajo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 id="odoSectionTitle">Distancia recorrida (odómetro)</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="kmStart" id="odoStartLabel">km inicial</label>
+              <input id="kmStart" type="number" min="0" step="any" data-i18n-placeholder="phStart" placeholder="Ej. 15250" required>
+            </div>
+            <div class="field">
+              <label for="kmEnd" id="odoEndLabel">km final</label>
+              <input id="kmEnd" type="number" min="0" step="any" data-i18n-placeholder="phEnd" placeholder="Ej. 15306" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="fuelCost" id="fuelCostLabel">Combustible gastado</label>
+            <input id="fuelCost" type="number" min="0" step="any" data-i18n-placeholder="phFuel" placeholder="Ej. 6000" required>
+          </div>
+          <div class="field">
+            <label for="liters" id="volLabel">Volumen cargado</label>
+            <input id="liters" type="number" min="0" step="any" data-i18n-placeholder="phVol" placeholder="Ej. 4.5">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="priceL" id="priceUnitLabel">Precio por unidad</label>
+          <input id="priceL" type="number" min="0" step="any" data-i18n-placeholder="phPrice" placeholder="Ej. 1333">
+        </div>
+
+        <div class="section">
+          <h3 data-i18n="deliverySection">🛵 Datos de la jornada (delivery)</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="earnings" id="earningsLabel">Ganancia bruta</label>
+              <input id="earnings" type="number" min="0" step="any" data-i18n-placeholder="phEarn" placeholder="Ej. 33976">
+            </div>
+            <div class="field">
+              <label for="hours" data-i18n="hoursLabel">Horas conectado (1:24, 1.2 o 1,2)</label>
+              <input id="hours" type="text" inputmode="decimal" data-i18n-placeholder="phHours" placeholder="Ej. 1:24 o 1.2">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes" data-i18n="notesLabel">Observaciones (opcional)</label>
+          <input id="notes" maxlength="180" data-i18n-placeholder="notesPlaceholder" placeholder="Ej. 5 horas después del trabajo, tráfico...">
+        </div>
+
+        <div class="row">
+          <button class="btn primary" type="submit" id="saveBtn" data-i18n="saveEntry">Guardar jornada</button>
+          <button class="btn ghost hidden" type="button" id="cancelEntryEditBtn" data-i18n="cancel">Cancelar</button>
+        </div>
+        <p class="hint" data-i18n="logHint">Consejo: registra el consumo con el mismo criterio de llenado. Los registros históricos se conservan en su unidad y moneda original.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="historial" class="hidden">
+    <div class="panel">
+      <h2 data-i18n="historyStatsTitle">📊 Resumen acumulado</h2>
+      <div class="cards">
+        <div class="stat red"><small data-i18n="totalFuel">Total combustible</small><strong id="totalFuel">—</strong></div>
+        <div class="stat green"><small data-i18n="totalNet">Ganancia neta delivery</small><strong id="totalNet">—</strong></div>
+        <div class="stat"><small data-i18n="totalDist">Distancia registrada</small><strong id="totalKm">0 km</strong></div>
+        <div class="stat"><small data-i18n="avgEff">Rendimiento promedio</small><strong id="avgKmL">—</strong></div>
+      </div>
+      <p class="hint" data-i18n="currencySplitNote" style="margin-top:10px">Nota: las sumas de dinero se separan por moneda original para evitar mezclar divisas sin tipo de cambio real.</p>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn secondary" id="exportCsvBtn" data-i18n="exportCsv">⬇ Exportar CSV</button>
+        <button type="button" class="btn danger" id="backupJsonBtn" data-i18n="backupJson">Copia JSON</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 data-i18n="entriesTitle">Historial de jornadas</h2>
+      <div id="entries"></div>
+    </div>
+  </section>
+
+  <section id="resumen" class="hidden">
+    <div class="panel">
+      <h2 data-i18n="profitTitle">💰 ¿Está siendo rentable?</h2>
+      <div class="cards">
+        <div class="stat green"><small data-i18n="netHour">Ganancia neta por hora</small><strong id="netHour">—</strong></div>
+        <div class="stat"><small data-i18n="costUnit">Costo promedio por distancia</small><strong id="costKm">—</strong></div>
+        <div class="stat"><small data-i18n="gross">Ganancia bruta</small><strong id="gross">—</strong></div>
+        <div class="stat red"><small data-i18n="fuelSum">Gasto en combustible</small><strong id="fuelSum">—</strong></div>
+      </div>
+      <p class="hint" style="margin-top:14px" data-i18n="profitNote">La ganancia neta descuenta únicamente el combustible registrado. No incluye aceite, mantenciones, neumáticos ni desgaste.</p>
+    </div>
+    <div class="notice" data-i18n="privacyNotice">🔒 Tus registros se guardan en este navegador. No se envían a un servidor. Exporta una copia JSON o CSV periódicamente.</div>
+  </section>
+
+  <section id="motos" class="hidden">
+    <div class="panel">
+      <h2 data-i18n="catalogTitle">🔍 Buscador de motocicletas</h2>
+      <div class="field">
+        <label for="bikeSearch" data-i18n="searchLabel">Buscar por marca o modelo</label>
+        <input id="bikeSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Ej. Lifan, Honda CB, Yamaha FZ, Bajaj...">
+      </div>
+      <div id="catalogList" class="catalog-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2 data-i18n="addBikeTitle">➕ Registrar o editar motocicleta</h2>
+      <form id="bikeForm">
+        <input type="hidden" id="bikeEditId">
+        <div class="grid">
+          <div class="field">
+            <label for="bikeMake" data-i18n="makeLabel">Marca</label>
+            <input id="bikeMake" type="text" required data-i18n-placeholder="phMake" placeholder="Lifan">
+          </div>
+          <div class="field">
+            <label for="bikeModel" data-i18n="modelLabel">Modelo</label>
+            <input id="bikeModel" type="text" required data-i18n-placeholder="phModel" placeholder="Liberty 150">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="bikeYear" data-i18n="yearLabel">Año</label>
+            <input id="bikeYear" type="number" min="1950" max="2035" data-i18n-placeholder="phYear" placeholder="2023">
+          </div>
+          <div class="field">
+            <label for="bikeCc" data-i18n="ccLabel">Cilindrada (cc)</label>
+            <input id="bikeCc" type="number" min="40" max="2600" data-i18n-placeholder="phCc" placeholder="150">
+          </div>
+          <div class="field">
+            <label for="bikeNickname" data-i18n="nicknameLabel">Nombre personalizado</label>
+            <input id="bikeNickname" type="text" data-i18n-placeholder="phNick" placeholder="Mi moto de reparto">
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="submit" id="saveBikeBtn" data-i18n="saveBike">Guardar motocicleta</button>
+          <button class="btn ghost hidden" type="button" id="cancelBikeEditBtn" data-i18n="cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 data-i18n="garageTitle">🏍️ Garaje (historial independiente)</h2>
+      <div id="bikesList"></div>
+    </div>
+  </section>
 </main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n||0);
-const num=n=>Number(n)||0;
-let records=JSON.parse(localStorage.getItem('lifan150_records')||'[]');
-$('date').value=new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem('lifan150_records',JSON.stringify(records));render()}
-function calc(r){const km=Math.max(0,r.kmEnd-r.kmStart);const liters=r.liters>0?r.liters:(r.priceL>0?r.fuelCost/r.priceL:0);return {km,liters,kmL:liters>0?km/liters:0,net:r.earnings-r.fuelCost,costKm:km>0?r.fuelCost/km:0,netHour:r.hours>0?(r.earnings-r.fuelCost)/r.hours:0}}
-function render(){
- const totalFuel=records.reduce((s,r)=>s+r.fuelCost,0),gross=records.reduce((s,r)=>s+r.earnings,0),km=records.reduce((s,r)=>s+calc(r).km,0),liters=records.reduce((s,r)=>s+calc(r).liters,0),hours=records.reduce((s,r)=>s+r.hours,0);
- const delivery=records.filter(r=>r.type==='Uber Eats / Delivery');
- const dGross=delivery.reduce((s,r)=>s+r.earnings,0),dFuel=delivery.reduce((s,r)=>s+r.fuelCost,0),dHours=delivery.reduce((s,r)=>s+r.hours,0);
- $('totalFuel').textContent=money(totalFuel);$('totalNet').textContent=money(dGross-dFuel);$('totalKm').textContent=km.toLocaleString('es-CL',{maximumFractionDigits:1})+' km';$('avgKmL').textContent=liters>0?(km/liters).toFixed(1).replace('.',',')+' km/L':'—';
- $('netHour').textContent=money(dHours>0?(dGross-dFuel)/dHours:0);$('costKm').textContent=money(km>0?totalFuel/km:0);$('gross').textContent=money(gross);$('fuelSum').textContent=money(totalFuel);
- const box=$('entries');box.innerHTML='';
- if(!records.length){box.innerHTML='<div class="empty">Todavía no hay jornadas guardadas.<br>Registra tu primera salida en la pestaña Registrar.</div>';return}
- [...records].sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const c=calc(r),el=document.createElement('div');el.className='entry';el.innerHTML=`<div class="entryhead"><span>${new Date(r.date+'T12:00:00').toLocaleDateString('es-CL')}</span><span class="tag">${r.type}</span></div><p class="hint">${escapeHtml(r.notes||'Sin observaciones')}</p><div class="entrygrid"><div><small>DISTANCIA</small><b>${c.km.toFixed(1)} km</b></div><div><small>BENCINA</small><b>${money(r.fuelCost)}</b></div><div><small>CONSUMO</small><b>${c.kmL?c.kmL.toFixed(1)+' km/L':'—'}</b></div></div><div class="row"><div><small>Ganancia neta</small><br><b style="color:#19865e">${money(c.net)}</b></div><div style="text-align:right"><small>${r.hours} horas</small><br><b>${money(c.netHour)}/h</b></div></div><div class="actions"><button data-edit="${r.id}">✏️ Editar</button><button data-delete="${r.id}" style="color:#c43b4c">🗑 Eliminar</button></div>`;box.appendChild(el)});
- box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar esta jornada?')){records=records.filter(r=>r.id!==b.dataset.delete);save()}});
+const STORAGE_KEY = 'motocontrol_state_v1';
+const LEGACY_KEY = 'lifan150_records';
+const KM_PER_MI = 1.609344;
+const L_PER_GAL_US = 3.785411784;
+
+const REGIONS = {
+  CL: { dist: 'km', vol: 'L', eff: 'km/L', currency: 'CLP', locale: 'es-CL' },
+  US: { dist: 'mi', vol: 'gal', eff: 'mpg', currency: 'USD', locale: 'en-US' },
+  GB: { dist: 'mi', vol: 'L', eff: 'mi/L', currency: 'GBP', locale: 'en-GB' },
+  BR: { dist: 'km', vol: 'L', eff: 'km/L', currency: 'BRL', locale: 'pt-BR' },
+  EU: { dist: 'km', vol: 'L', eff: 'km/L', currency: 'EUR', locale: 'fr-FR' }
+};
+
+const CATALOG = [
+  { make: 'Lifan', model: 'Liberty 150', cc: 150 },
+  { make: 'Lifan', model: 'KPV 150', cc: 150 },
+  { make: 'Honda', model: 'CB125F Twister', cc: 125 },
+  { make: 'Honda', model: 'XR150L', cc: 150 },
+  { make: 'Honda', model: 'CB190R', cc: 190 },
+  { make: 'Honda', model: 'PCX 160', cc: 160 },
+  { make: 'Yamaha', model: 'FZ-S FI', cc: 149 },
+  { make: 'Yamaha', model: 'Crypton 115', cc: 114 },
+  { make: 'Yamaha', model: 'MT-03', cc: 321 },
+  { make: 'Yamaha', model: 'NMAX 155', cc: 155 },
+  { make: 'Suzuki', model: 'EN125-2A', cc: 125 },
+  { make: 'Suzuki', model: 'Gixxer 150', cc: 155 },
+  { make: 'Bajaj', model: 'Pulsar NS200', cc: 199 },
+  { make: 'Bajaj', model: 'Boxer BM 150', cc: 149 },
+  { make: 'KTM', model: 'Duke 250', cc: 248 },
+  { make: 'Kawasaki', model: 'Z400', cc: 399 },
+  { make: 'BMW', model: 'G 310 GS', cc: 313 }
+];
+
+const I18N = {
+  es: {
+    kicker: 'TELEMETRÍA · MANTENCIÓN · RENDIMIENTO',
+    ariaBikeSelect: 'Seleccionar motocicleta',
+    ariaLangSelect: 'Seleccionar idioma',
+    ariaRegionSelect: 'Seleccionar región',
+    regions: {
+      CL: 'Chile (km · L · CLP)',
+      US: 'Estados Unidos (mi · gal · USD)',
+      GB: 'Reino Unido (mi · L · GBP)',
+      BR: 'Brasil (km · L · BRL)',
+      EU: 'Europa (km · L · EUR)'
+    },
+    appName: 'Moto<span>Control</span>',
+    appSubtitle: 'Control universal de combustible, mantención y jornada',
+    statusActive: '● Activo',
+    activeBikeLabel: 'Moto activa:',
+    manageBikes: 'Gestionar motos',
+    tabRegister: '⛽ Registrar',
+    tabHistory: '📊 Historial',
+    tabSummary: '💰 Resumen',
+    tabBikes: '🔧 Mis motos',
+    logTitle: '📝 Registro de jornada',
+    dateLabel: 'Fecha',
+    typeLabel: 'Tipo de uso',
+    typeDelivery: 'Uber Eats / Delivery',
+    typePersonal: 'Uso personal',
+    typeWork: 'Otro trabajo',
+    odoSection: 'Distancia recorrida (odómetro)',
+    odoStart: '{dist} inicial',
+    odoEnd: '{dist} final',
+    fuelCost: 'Combustible gastado ({cur})',
+    volLabel: 'Volumen cargado ({vol})',
+    priceUnit: 'Precio por {vol} ({cur}/{vol}), si no sabes el volumen',
+    deliverySection: '🛵 Datos de la jornada (delivery)',
+    earnings: 'Ganancia bruta ({cur})',
+    hoursLabel: 'Horas conectado (1:24, 1.2 o 1,2)',
+    notesLabel: 'Observaciones (opcional)',
+    notesPlaceholder: 'Ej. 5 horas después del trabajo, tráfico...',
+    phStart: 'Ej. 15250', phEnd: 'Ej. 15306', phFuel: 'Ej. 6000', phVol: 'Ej. 4.5', phPrice: 'Ej. 1333', phEarn: 'Ej. 33976', phHours: 'Ej. 1:24 o 1.2',
+    phMake: 'Lifan', phModel: 'Liberty 150', phYear: '2023', phCc: '150', phNick: 'Mi moto de reparto',
+    saveEntry: 'Guardar jornada',
+    updateEntry: 'Actualizar jornada',
+    editNotice: 'Editando jornada original ({dist} / {vol} / {cur}). Los valores numéricos de distancia y volumen se muestran convertidos a {curDist} / {curVol}.',
+    logHint: 'Consejo: registra el consumo con el mismo criterio de llenado. Los registros históricos se conservan en su unidad y moneda original.',
+    historyStatsTitle: '📊 Resumen acumulado',
+    totalFuel: 'Total combustible',
+    totalNet: 'Ganancia neta delivery',
+    totalDist: 'Distancia registrada',
+    avgEff: 'Rendimiento promedio',
+    currencySplitNote: 'Nota: las sumas de dinero se separan por moneda original para evitar mezclar divisas sin tipo de cambio real.',
+    exportCsv: '⬇ Exportar CSV',
+    backupJson: 'Copia JSON',
+    entriesTitle: 'Historial de jornadas',
+    noEntries: 'Todavía no hay jornadas guardadas para esta moto.<br>Registra tu primera salida en la pestaña Registrar.',
+    netLabel: 'Ganancia neta',
+    edit: '✏️ Editar',
+    del: '🗑 Eliminar',
+    confirmDelEntry: '¿Eliminar esta jornada?',
+    errOdo: 'El odómetro final no puede ser menor que el inicial.',
+    errHours: 'Formato de horas inválido. Usa 1:24, 1.2 o 1,2.',
+    savedEntry: 'Jornada guardada',
+    profitTitle: '💰 ¿Está siendo rentable?',
+    netHour: 'Ganancia neta por hora',
+    costUnit: 'Costo promedio por {dist}',
+    gross: 'Ganancia bruta',
+    fuelSum: 'Gasto en combustible',
+    profitNote: 'La ganancia neta descuenta únicamente el combustible registrado. No incluye aceite, mantenciones, neumáticos ni desgaste.',
+    privacyNotice: '🔒 Tus registros se guardan en este navegador. No se envían a un servidor. Exporta una copia JSON o CSV periódicamente.',
+    catalogTitle: '🔍 Buscador de motocicletas',
+    searchLabel: 'Buscar por marca o modelo',
+    searchPlaceholder: 'Ej. Lifan, Honda CB, Yamaha FZ, Bajaj...',
+    catalogEmpty: 'No encontrado en catálogo. Usa el formulario de abajo para agregarlo manualmente.',
+    useModel: 'Usar en formulario',
+    addBikeTitle: '➕ Registrar o editar motocicleta',
+    makeLabel: 'Marca',
+    modelLabel: 'Modelo',
+    yearLabel: 'Año',
+    ccLabel: 'Cilindrada (cc)',
+    nicknameLabel: 'Nombre personalizado',
+    saveBike: 'Guardar motocicleta',
+    updateBike: 'Actualizar motocicleta',
+    cancel: 'Cancelar',
+    garageTitle: '🏍️ Garaje (historial independiente)',
+    activeTag: 'Activa',
+    selectBike: 'Seleccionar',
+    recordsCount: 'registros',
+    confirmDelBike: '¿Eliminar esta motocicleta y todo su historial independiente?',
+    cannotDelLast: 'Debes mantener al menos una motocicleta.',
+    migratedToast: 'Datos de lifan150_records importados a Lifan Liberty 150.',
+    csvCols: ['Fecha','Tipo','Odómetro inicial','Odómetro final','Distancia','Moneda','Combustible','Volumen','Rendimiento','Ganancia bruta','Horas','Ganancia neta','Observaciones'],
+    csvPrefix: 'motocontrol',
+    jsonPrefix: 'respaldo-motocontrol'
+  },
+  en: {
+    kicker: 'TELEMETRY · MAINTENANCE · EFFICIENCY',
+    ariaBikeSelect: 'Select motorcycle',
+    ariaLangSelect: 'Select language',
+    ariaRegionSelect: 'Select region',
+    regions: {
+      CL: 'Chile (km · L · CLP)',
+      US: 'United States (mi · gal · USD)',
+      GB: 'United Kingdom (mi · L · GBP)',
+      BR: 'Brazil (km · L · BRL)',
+      EU: 'Europe (km · L · EUR)'
+    },
+    appName: 'Moto<span>Control</span>',
+    appSubtitle: 'Universal fuel, maintenance & shift tracker',
+    statusActive: '● Active',
+    activeBikeLabel: 'Active bike:',
+    manageBikes: 'Manage bikes',
+    tabRegister: '⛽ Log',
+    tabHistory: '📊 History',
+    tabSummary: '💰 Summary',
+    tabBikes: '🔧 My bikes',
+    logTitle: '📝 Shift log',
+    dateLabel: 'Date',
+    typeLabel: 'Usage type',
+    typeDelivery: 'Uber Eats / Delivery',
+    typePersonal: 'Personal use',
+    typeWork: 'Other work',
+    odoSection: 'Distance traveled (odometer)',
+    odoStart: 'Start {dist}',
+    odoEnd: 'End {dist}',
+    fuelCost: 'Fuel spent ({cur})',
+    volLabel: 'Volume loaded ({vol})',
+    priceUnit: 'Price per {vol} ({cur}/{vol}), if volume is unknown',
+    deliverySection: '🛵 Shift details (delivery)',
+    earnings: 'Gross earnings ({cur})',
+    hoursLabel: 'Online hours (1:24, 1.2 or 1,2)',
+    notesLabel: 'Notes (optional)',
+    notesPlaceholder: 'E.g. 5 hours after shift, heavy traffic...',
+    phStart: 'E.g. 15250', phEnd: 'E.g. 15306', phFuel: 'E.g. 15', phVol: 'E.g. 1.2', phPrice: 'E.g. 3.60', phEarn: 'E.g. 85', phHours: 'E.g. 1:24 or 1.2',
+    phMake: 'Honda', phModel: 'CB125F', phYear: '2024', phCc: '125', phNick: 'Delivery bike',
+    saveEntry: 'Save shift',
+    updateEntry: 'Update shift',
+    editNotice: 'Editing original record ({dist} / {vol} / {cur}). Distance and volume fields are converted to {curDist} / {curVol}.',
+    logHint: 'Tip: log refuels using the same fill-up rule. Historical records preserve their original unit and currency.',
+    historyStatsTitle: '📊 Cumulative summary',
+    totalFuel: 'Total fuel',
+    totalNet: 'Delivery net profit',
+    totalDist: 'Recorded distance',
+    avgEff: 'Average efficiency',
+    currencySplitNote: 'Note: money totals are separated by original currency to avoid mixing currencies without a real exchange rate.',
+    exportCsv: '⬇ Export CSV',
+    backupJson: 'JSON Backup',
+    entriesTitle: 'Shift history',
+    noEntries: 'No shifts recorded for this bike yet.<br>Add your first ride in the Log tab.',
+    netLabel: 'Net profit',
+    edit: '✏️ Edit',
+    del: '🗑 Delete',
+    confirmDelEntry: 'Delete this shift?',
+    errOdo: 'End odometer cannot be lower than start odometer.',
+    errHours: 'Invalid hours format. Use 1:24, 1.2, or 1,2.',
+    savedEntry: 'Shift saved',
+    profitTitle: '💰 Is it profitable?',
+    netHour: 'Net profit per hour',
+    costUnit: 'Avg cost per {dist}',
+    gross: 'Gross earnings',
+    fuelSum: 'Fuel expenses',
+    profitNote: 'Net profit deducts fuel only. Oil, maintenance, tires, and wear are not deducted.',
+    privacyNotice: '🔒 Your data is stored locally in this browser. Nothing is sent to a server. Export JSON or CSV backups regularly.',
+    catalogTitle: '🔍 Motorcycle finder',
+    searchLabel: 'Search by make or model',
+    searchPlaceholder: 'E.g. Lifan, Honda CB, Yamaha FZ, Bajaj...',
+    catalogEmpty: 'Not found in catalog. Use the form below to add it manually.',
+    useModel: 'Use in form',
+    addBikeTitle: '➕ Add or edit motorcycle',
+    makeLabel: 'Make',
+    modelLabel: 'Model',
+    yearLabel: 'Year',
+    ccLabel: 'Displacement (cc)',
+    nicknameLabel: 'Custom name',
+    saveBike: 'Save motorcycle',
+    updateBike: 'Update motorcycle',
+    cancel: 'Cancel',
+    garageTitle: '🏍️ Garage (independent history)',
+    activeTag: 'Active',
+    selectBike: 'Select',
+    recordsCount: 'records',
+    confirmDelBike: 'Delete this motorcycle and its independent history?',
+    cannotDelLast: 'You must keep at least one motorcycle.',
+    migratedToast: 'Imported lifan150_records into Lifan Liberty 150.',
+    csvCols: ['Date','Type','Start Odometer','End Odometer','Distance','Currency','Fuel','Volume','Efficiency','Gross Earnings','Hours','Net Profit','Notes'],
+    csvPrefix: 'motocontrol',
+    jsonPrefix: 'motocontrol-backup'
+  },
+  pt: {
+    kicker: 'TELEMETRIA · MANUTENÇÃO · EFICIÊNCIA',
+    ariaBikeSelect: 'Selecionar motocicleta',
+    ariaLangSelect: 'Selecionar idioma',
+    ariaRegionSelect: 'Selecionar região',
+    regions: {
+      CL: 'Chile (km · L · CLP)',
+      US: 'Estados Unidos (mi · gal · USD)',
+      GB: 'Reino Unido (mi · L · GBP)',
+      BR: 'Brasil (km · L · BRL)',
+      EU: 'Europa (km · L · EUR)'
+    },
+    appName: 'Moto<span>Control</span>',
+    appSubtitle: 'Controle universal de combustível, manutenção e turnos',
+    statusActive: '● Ativo',
+    activeBikeLabel: 'Moto ativa:',
+    manageBikes: 'Gerenciar motos',
+    tabRegister: '⛽ Registrar',
+    tabHistory: '📊 Histórico',
+    tabSummary: '💰 Resumo',
+    tabBikes: '🔧 Minhas motos',
+    logTitle: '📝 Registro de turno',
+    dateLabel: 'Data',
+    typeLabel: 'Tipo de uso',
+    typeDelivery: 'Uber Eats / Delivery',
+    typePersonal: 'Uso pessoal',
+    typeWork: 'Outro trabalho',
+    odoSection: 'Distância percorrida (hodômetro)',
+    odoStart: '{dist} inicial',
+    odoEnd: '{dist} final',
+    fuelCost: 'Combustível gasto ({cur})',
+    volLabel: 'Volume abastecido ({vol})',
+    priceUnit: 'Preço por {vol} ({cur}/{vol}), se não souber o volume',
+    deliverySection: '🛵 Dados do turno (delivery)',
+    earnings: 'Ganho bruto ({cur})',
+    hoursLabel: 'Horas conectado (1:24, 1.2 ou 1,2)',
+    notesLabel: 'Observações (opcional)',
+    notesPlaceholder: 'Ex. 5 horas após o trabalho, trânsito...',
+    phStart: 'Ex. 15250', phEnd: 'Ex. 15306', phFuel: 'Ex. 35', phVol: 'Ex. 5.5', phPrice: 'Ex. 6.10', phEarn: 'Ex. 180', phHours: 'Ex. 1:24 ou 1.2',
+    phMake: 'Honda', phModel: 'CG 160', phYear: '2024', phCc: '160', phNick: 'Moto de entrega',
+    saveEntry: 'Salvar turno',
+    updateEntry: 'Atualizar turno',
+    editNotice: 'Editando registro original ({dist} / {vol} / {cur}). Distância e volume exibidos em {curDist} / {curVol}.',
+    logHint: 'Dica: registre o abastecimento com o mesmo critério. Registros históricos preservam sua unidade e moeda original.',
+    historyStatsTitle: '📊 Resumo acumulado',
+    totalFuel: 'Total combustível',
+    totalNet: 'Lucro líquido delivery',
+    totalDist: 'Distância registrada',
+    avgEff: 'Eficiência média',
+    currencySplitNote: 'Nota: valores monetários são separados por moeda original para não misturar moedas sem câmbio real.',
+    exportCsv: '⬇ Exportar CSV',
+    backupJson: 'Backup JSON',
+    entriesTitle: 'Histórico de turnos',
+    noEntries: 'Ainda não há turnos para esta moto.<br>Registre sua primeira saída na aba Registrar.',
+    netLabel: 'Lucro líquido',
+    edit: '✏️ Editar',
+    del: '🗑 Excluir',
+    confirmDelEntry: 'Excluir este turno?',
+    errOdo: 'O hodômetro final não pode ser menor que o inicial.',
+    errHours: 'Formato de horas inválido. Use 1:24, 1.2 ou 1,2.',
+    savedEntry: 'Turno salvo',
+    profitTitle: '💰 Está sendo lucrativo?',
+    netHour: 'Lucro líquido por hora',
+    costUnit: 'Custo médio por {dist}',
+    gross: 'Ganho bruto',
+    fuelSum: 'Gasto com combustível',
+    profitNote: 'O lucro líquido desconta apenas o combustível. Não inclui óleo, revisões, pneus nem desgaste.',
+    privacyNotice: '🔒 Seus dados ficam neste navegador. Nada é enviado a um servidor. Exporte backups JSON ou CSV periodicamente.',
+    catalogTitle: '🔍 Buscador de motocicletas',
+    searchLabel: 'Buscar por marca ou modelo',
+    searchPlaceholder: 'Ex. Lifan, Honda CB, Yamaha FZ, Bajaj...',
+    catalogEmpty: 'Não encontrado no catálogo. Use o formulário abaixo para adicionar manualmente.',
+    useModel: 'Usar no formulário',
+    addBikeTitle: '➕ Cadastrar ou editar motocicleta',
+    makeLabel: 'Marca',
+    modelLabel: 'Modelo',
+    yearLabel: 'Ano',
+    ccLabel: 'Cilindrada (cc)',
+    nicknameLabel: 'Nome personalizado',
+    saveBike: 'Salvar motocicleta',
+    updateBike: 'Atualizar motocicleta',
+    cancel: 'Cancelar',
+    garageTitle: '🏍️ Garagem (histórico independente)',
+    activeTag: 'Ativa',
+    selectBike: 'Selecionar',
+    recordsCount: 'registros',
+    confirmDelBike: 'Excluir esta motocicleta e seu histórico independente?',
+    cannotDelLast: 'Você deve manter pelo menos uma motocicleta.',
+    migratedToast: 'Dados de lifan150_records importados para Lifan Liberty 150.',
+    csvCols: ['Data','Tipo','Hodômetro inicial','Hodômetro final','Distância','Moeda','Combustível','Volume','Eficiência','Ganho bruto','Horas','Lucro líquido','Observações'],
+    csvPrefix: 'motocontrol',
+    jsonPrefix: 'backup-motocontrol'
+  },
+  fr: {
+    kicker: 'TÉLÉMÉTRIE · ENTRETIEN · RENDEMENT',
+    ariaBikeSelect: 'Sélectionner une moto',
+    ariaLangSelect: 'Sélectionner la langue',
+    ariaRegionSelect: 'Sélectionner la région',
+    regions: {
+      CL: 'Chili (km · L · CLP)',
+      US: 'États-Unis (mi · gal · USD)',
+      GB: 'Royaume-Uni (mi · L · GBP)',
+      BR: 'Brésil (km · L · BRL)',
+      EU: 'Europe (km · L · EUR)'
+    },
+    appName: 'Moto<span>Control</span>',
+    appSubtitle: 'Suivi universel carburant, entretien et tournées',
+    statusActive: '● Actif',
+    activeBikeLabel: 'Moto active :',
+    manageBikes: 'Gérer les motos',
+    tabRegister: '⛽ Saisir',
+    tabHistory: '📊 Historique',
+    tabSummary: '💰 Résumé',
+    tabBikes: '🔧 Mes motos',
+    logTitle: '📝 Saisie de tournée',
+    dateLabel: 'Date',
+    typeLabel: 'Type d’usage',
+    typeDelivery: 'Uber Eats / Livraison',
+    typePersonal: 'Usage personnel',
+    typeWork: 'Autre travail',
+    odoSection: 'Distance parcourue (odomètre)',
+    odoStart: '{dist} initial',
+    odoEnd: '{dist} final',
+    fuelCost: 'Carburant dépensé ({cur})',
+    volLabel: 'Volume ajouté ({vol})',
+    priceUnit: 'Prix par {vol} ({cur}/{vol}), si volume inconnu',
+    deliverySection: '🛵 Détails de la tournée (livraison)',
+    earnings: 'Revenu brut ({cur})',
+    hoursLabel: 'Heures connectées (1:24, 1.2 ou 1,2)',
+    notesLabel: 'Remarques (facultatif)',
+    notesPlaceholder: 'Ex. 5 h après le travail, trafic...',
+    phStart: 'Ex. 15250', phEnd: 'Ex. 15306', phFuel: 'Ex. 18', phVol: 'Ex. 9.5', phPrice: 'Ex. 1.85', phEarn: 'Ex. 95', phHours: 'Ex. 1:24 ou 1.2',
+    phMake: 'Yamaha', phModel: 'MT-03', phYear: '2024', phCc: '321', phNick: 'Moto livraison',
+    saveEntry: 'Enregistrer',
+    updateEntry: 'Mettre à jour',
+    editNotice: 'Édition de l’entrée d’origine ({dist} / {vol} / {cur}). Distance et volume convertis en {curDist} / {curVol}.',
+    logHint: 'Conseil : gardez la même méthode de plein. L’historique conserve son unité et sa devise d’origine.',
+    historyStatsTitle: '📊 Résumé cumulé',
+    totalFuel: 'Total carburant',
+    totalNet: 'Gain net livraison',
+    totalDist: 'Distance enregistrée',
+    avgEff: 'Rendement moyen',
+    currencySplitNote: 'Note : les montants sont séparés par devise d’origine afin de ne pas mélanger les devises sans taux réel.',
+    exportCsv: '⬇ Exporter CSV',
+    backupJson: 'Sauvegarde JSON',
+    entriesTitle: 'Historique des tournées',
+    noEntries: 'Aucune tournée pour cette moto.<br>Ajoutez votre premier trajet dans Saisir.',
+    netLabel: 'Gain net',
+    edit: '✏️ Modifier',
+    del: '🗑 Supprimer',
+    confirmDelEntry: 'Supprimer cette tournée ?',
+    errOdo: 'L’odomètre final ne peut pas être inférieur à l’initial.',
+    errHours: 'Format d’heures invalide. Utilisez 1:24, 1.2 ou 1,2.',
+    savedEntry: 'Tournée enregistrée',
+    profitTitle: '💰 Est-ce rentable ?',
+    netHour: 'Gain net par heure',
+    costUnit: 'Coût moyen par {dist}',
+    gross: 'Revenu brut',
+    fuelSum: 'Dépenses carburant',
+    profitNote: 'Le gain net déduit uniquement le carburant. Vidange, entretien, pneus et usure exclus.',
+    privacyNotice: '🔒 Vos données restent dans ce navigateur. Aucun envoi serveur. Exportez des sauvegardes JSON ou CSV.',
+    catalogTitle: '🔍 Recherche de motos',
+    searchLabel: 'Rechercher par marque ou modèle',
+    searchPlaceholder: 'Ex. Lifan, Honda CB, Yamaha FZ, Bajaj...',
+    catalogEmpty: 'Introuvable dans le catalogue. Utilisez le formulaire ci-dessous pour l’ajouter.',
+    useModel: 'Utiliser dans le formulaire',
+    addBikeTitle: '➕ Ajouter ou modifier une moto',
+    makeLabel: 'Marque',
+    modelLabel: 'Modèle',
+    yearLabel: 'Année',
+    ccLabel: 'Cylindrée (cc)',
+    nicknameLabel: 'Nom personnalisé',
+    saveBike: 'Enregistrer la moto',
+    updateBike: 'Mettre à jour la moto',
+    cancel: 'Annuler',
+    garageTitle: '🏍️ Garage (historique indépendant)',
+    activeTag: 'Active',
+    selectBike: 'Sélectionner',
+    recordsCount: 'entrées',
+    confirmDelBike: 'Supprimer cette moto et son historique indépendant ?',
+    cannotDelLast: 'Vous devez garder au moins une moto.',
+    migratedToast: 'Données lifan150_records importées vers Lifan Liberty 150.',
+    csvCols: ['Date','Type','Odomètre initial','Odomètre final','Distance','Devise','Carburant','Volume','Rendement','Revenu brut','Heures','Gain net','Remarques'],
+    csvPrefix: 'motocontrol',
+    jsonPrefix: 'sauvegarde-motocontrol'
+  }
+};
+
+const $ = id => document.getElementById(id);
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escapeAttr = s => escapeHtml(s).replace(/`/g, '&#96;');
+
+function getLocalDateString(dateObj = new Date()) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('entryForm').onsubmit=e=>{e.preventDefault();const r={id:$('editId').value||String(Date.now()),date:$('date').value,type:$('type').value,kmStart:num($('kmStart').value),kmEnd:num($('kmEnd').value),fuelCost:num($('fuelCost').value),liters:num($('liters').value),priceL:num($('priceL').value),earnings:num($('earnings').value),hours:num($('hours').value),notes:$('notes').value.trim()};
- if(r.kmEnd<r.kmStart){alert('El kilometraje final no puede ser menor que el inicial.');return}
- if(r.liters===0&&r.priceL>0)r.liters=r.fuelCost/r.priceL;
- const i=records.findIndex(x=>x.id===r.id);if(i>=0)records[i]=r;else records.push(r);save();$('entryForm').reset();$('editId').value='';$('date').value=new Date().toISOString().slice(0,10);$('saveBtn').textContent='Guardar jornada';switchTab('historial');};
-function edit(id){const r=records.find(x=>x.id===id);if(!r)return;['date','type','kmStart','kmEnd','fuelCost','liters','priceL','earnings','hours','notes'].forEach(k=>$(k).value=r[k]??'');$('editId').value=r.id;$('saveBtn').textContent='Actualizar jornada';switchTab('registro');window.scrollTo(0,0)}
-function switchTab(tab){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-function csv(){const cols=['Fecha','Tipo','Km inicial','Km final','Distancia km','Bencina CLP','Litros','Rendimiento km/L','Ganancia bruta','Horas','Ganancia neta','Observaciones'];const rows=records.map(r=>{const c=calc(r);return [r.date,r.type,r.kmStart,r.kmEnd,c.km,r.fuelCost,c.liters,c.kmL.toFixed(2),r.earnings,r.hours,c.net,r.notes]});const content=[cols,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'});download(blob,'lifan-registros.csv')}
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$('export').onclick=csv;$('backup').onclick=()=>download(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),'respaldo-lifan.json');
+
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function parseHoursInput(raw) {
+  if (typeof raw === 'number') return Number.isFinite(raw) && raw >= 0 ? raw : null;
+  const s = String(raw ?? '').trim();
+  if (!s) return 0;
+  if (s.includes(':')) {
+    const parts = s.split(':');
+    if (parts.length !== 2) return null;
+    const h = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (!Number.isFinite(h) || !Number.isFinite(m) || h < 0 || m < 0 || m >= 60) return null;
+    return h + m / 60;
+  }
+  const val = Number(s.replace(',', '.'));
+  return Number.isFinite(val) && val >= 0 ? val : null;
+}
+
+function formatHoursHM(hours) {
+  const totalMin = Math.round(num(hours) * 60);
+  return `${Math.floor(totalMin / 60)}:${String(totalMin % 60).padStart(2, '0')} h`;
+}
+
+function mapLegacyType(t) {
+  const s = String(t || '').toLowerCase();
+  if (s.includes('personal') || s.includes('pessoal') || s.includes('personnel')) return 'personal';
+  if (s.includes('otro') || s.includes('work') || s.includes('outro') || s.includes('autre')) return 'work';
+  return 'delivery';
+}
+
+function normalizeBike(raw, fallbackId) {
+  const b = raw && typeof raw === 'object' ? raw : {};
+  const id = String(b.id || fallbackId || `bike-${Date.now()}`);
+  const make = String(b.make || 'Lifan').trim() || 'Lifan';
+  const model = String(b.model || 'Liberty 150').trim() || 'Liberty 150';
+  const year = num(b.year) || null;
+  const cc = num(b.cc) || null;
+  const nickname = String(b.nickname || `${make} ${model}`).trim() || `${make} ${model}`;
+  const unitDist = b.unitDist === 'mi' ? 'mi' : 'km';
+  const unitVol = b.unitVol === 'gal' ? 'gal' : 'L';
+  const currency = String(b.currency || 'CLP').trim() || 'CLP';
+  return { id, make, model, year, cc, nickname, unitDist, unitVol, currency };
+}
+
+function normalizeRecord(raw, idx) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  return {
+    ...r,
+    id: String(r.id ?? `rec-${idx}-${Date.now()}`),
+    date: typeof r.date === 'string' && r.date ? r.date : getLocalDateString(),
+    type: mapLegacyType(r.type),
+    kmStart: num(r.kmStart),
+    kmEnd: num(r.kmEnd),
+    fuelCost: num(r.fuelCost),
+    liters: num(r.liters),
+    priceL: num(r.priceL),
+    earnings: num(r.earnings),
+    hours: num(r.hours),
+    notes: String(r.notes ?? ''),
+    unitDist: r.unitDist === 'mi' ? 'mi' : 'km',
+    unitVol: r.unitVol === 'gal' ? 'gal' : 'L',
+    currency: String(r.currency || 'CLP').trim() || 'CLP'
+  };
+}
+
+function loadState() {
+  let migrated = false;
+  let parsed = null;
+  try { parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch { parsed = null; }
+
+  const defaultBike = {
+    id: 'bike-lifan-liberty-150', make: 'Lifan', model: 'Liberty 150',
+    year: 2023, cc: 150, nickname: 'Lifan Liberty 150',
+    unitDist: 'km', unitVol: 'L', currency: 'CLP'
+  };
+
+  let legacyRecords = [];
+  try {
+    const rawLegacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || '[]');
+    if (Array.isArray(rawLegacy) && rawLegacy.length) {
+      legacyRecords = rawLegacy.map((r, idx) => normalizeRecord(r, `legacy-${idx}`));
+    }
+  } catch { legacyRecords = []; }
+
+  if (!parsed || typeof parsed !== 'object') {
+    const state = {
+      lang: 'es',
+      region: 'CL',
+      activeBikeId: defaultBike.id,
+      bikes: [defaultBike],
+      recordsByBike: { [defaultBike.id]: legacyRecords }
+    };
+    migrated = legacyRecords.length > 0;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return { state, migrated };
+  }
+
+  const rawBikes = Array.isArray(parsed.bikes) && parsed.bikes.length ? parsed.bikes : [defaultBike];
+  const bikes = rawBikes.map((b, i) => normalizeBike(b, `bike-${i}`));
+
+  const recordsByBike = {};
+  const rawMap = parsed.recordsByBike && typeof parsed.recordsByBike === 'object' ? parsed.recordsByBike : {};
+  bikes.forEach(b => {
+    const list = Array.isArray(rawMap[b.id]) ? rawMap[b.id] : [];
+    recordsByBike[b.id] = list.map((r, idx) => normalizeRecord(r, `${b.id}-${idx}`));
+  });
+  Object.keys(rawMap).forEach(k => {
+    if (!recordsByBike[k] && Array.isArray(rawMap[k])) {
+      recordsByBike[k] = rawMap[k].map((r, idx) => normalizeRecord(r, `${k}-${idx}`));
+    }
+  });
+
+  if (legacyRecords.length > 0 && (!recordsByBike[defaultBike.id] || recordsByBike[defaultBike.id].length === 0)) {
+    const hasDefault = bikes.some(b => b.id === defaultBike.id);
+    if (!hasDefault) bikes.unshift(defaultBike);
+    recordsByBike[defaultBike.id] = legacyRecords;
+    migrated = true;
+  }
+
+  const lang = I18N[parsed.lang] ? parsed.lang : 'es';
+  const region = REGIONS[parsed.region] ? parsed.region : 'CL';
+  const activeBikeId = bikes.some(b => b.id === parsed.activeBikeId) ? parsed.activeBikeId : bikes[0].id;
+
+  const state = { lang, region, activeBikeId, bikes, recordsByBike };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  return { state, migrated };
+}
+
+const { state, migrated } = loadState();
+if (migrated) setTimeout(() => showToast(I18N[state.lang]?.migratedToast || I18N.es.migratedToast), 250);
+
+const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+const getRegion = () => REGIONS[state.region] || REGIONS.CL;
+const getDict = () => I18N[state.lang] || I18N.es;
+const getActiveBike = () => state.bikes.find(b => b.id === state.activeBikeId) || state.bikes[0];
+const getRecords = (bikeId = state.activeBikeId) => (Array.isArray(state.recordsByBike[bikeId]) ? state.recordsByBike[bikeId] : (state.recordsByBike[bikeId] = []));
+
+function convertDist(val, fromUnit, toUnit) {
+  const v = num(val);
+  if (fromUnit === toUnit) return v;
+  return fromUnit === 'km' ? v / KM_PER_MI : v * KM_PER_MI;
+}
+function convertVol(val, fromUnit, toUnit) {
+  const v = num(val);
+  if (fromUnit === toUnit) return v;
+  return fromUnit === 'L' ? v / L_PER_GAL_US : v * L_PER_GAL_US;
+}
+function formatMoney(amount, currencyOverride) {
+  const reg = getRegion();
+  const cur = currencyOverride || reg.currency;
+  const maxFrac = cur === 'CLP' ? 0 : 2;
+  try { return new Intl.NumberFormat(reg.locale, { style: 'currency', currency: cur, maximumFractionDigits: maxFrac }).format(num(amount)); }
+  catch { return `${cur} ${num(amount).toFixed(maxFrac)}`; }
+}
+
+function formatMoneyMap(map, suffix = '') {
+  const entries = Object.entries(map).filter(([, v]) => Number.isFinite(v));
+  if (!entries.length) return '—';
+  return entries.map(([cur, val]) => `${formatMoney(val, cur)}${suffix}`).join(' · ');
+}
+
+function calcEntry(r) {
+  const reg = getRegion();
+  const dist = Math.max(0, convertDist(r.kmEnd, r.unitDist || 'km', reg.dist) - convertDist(r.kmStart, r.unitDist || 'km', reg.dist));
+  const rawVol = num(r.liters) > 0 ? num(r.liters) : (num(r.priceL) > 0 ? num(r.fuelCost) / num(r.priceL) : 0);
+  const vol = convertVol(rawVol, r.unitVol || 'L', reg.vol);
+  let eff = 0;
+  if (dist > 0 && vol > 0) eff = reg.eff === 'mpg' ? convertDist(dist, reg.dist, 'mi') / convertVol(vol, reg.vol, 'gal') : dist / vol;
+  const hours = num(r.hours), fuel = num(r.fuelCost), earnings = num(r.earnings), net = earnings - fuel;
+  const currency = r.currency || 'CLP';
+  return { dist, vol, eff, hours, fuel, earnings, net, currency, costDist: dist > 0 ? fuel / dist : 0, netHour: hours > 0 ? net / hours : 0 };
+}
+
+const typeLabelText = t => t === 'personal' ? getDict().typePersonal : (t === 'work' ? getDict().typeWork : getDict().typeDelivery);
+
+function applyI18n() {
+  const d = getDict(), reg = getRegion();
+  const activeCur = $('editOriginalCurrency').value || reg.currency;
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k]) el.innerHTML = d[k]; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.dataset.i18nPlaceholder; if (d[k]) el.placeholder = d[k]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; if (d[k]) el.setAttribute('aria-label', d[k]); });
+
+  const regionSel = $('regionSelect');
+  Array.from(regionSel.options).forEach(opt => {
+    if (d.regions && d.regions[opt.value]) opt.textContent = d.regions[opt.value];
+  });
+
+  $('statusPill').textContent = d.statusActive;
+  $('odoSectionTitle').textContent = d.odoSection;
+  $('odoStartLabel').textContent = d.odoStart.replace('{dist}', reg.dist);
+  $('odoEndLabel').textContent = d.odoEnd.replace('{dist}', reg.dist);
+  $('fuelCostLabel').textContent = d.fuelCost.replace('{cur}', activeCur);
+  $('volLabel').textContent = d.volLabel.replace('{vol}', reg.vol);
+  $('priceUnitLabel').textContent = d.priceUnit.replaceAll('{vol}', reg.vol).replaceAll('{cur}', activeCur);
+  $('earningsLabel').textContent = d.earnings.replace('{cur}', activeCur);
+  $('costKm').previousElementSibling.textContent = d.costUnit.replace('{dist}', reg.dist);
+  $('saveBtn').textContent = $('editId').value ? d.updateEntry : d.saveEntry;
+  $('saveBikeBtn').textContent = $('bikeEditId').value ? d.updateBike : d.saveBike;
+}
+
+function renderSelectors() {
+  $('langSelect').value = state.lang;
+  $('regionSelect').value = state.region;
+  const sel = $('headerBikeSelect');
+  sel.innerHTML = '';
+  state.bikes.forEach(b => {
+    const opt = document.createElement('option');
+    opt.value = b.id;
+    opt.textContent = `${b.nickname || (b.make + ' ' + b.model)} (${b.cc || '?'} cc)`;
+    sel.appendChild(opt);
+  });
+  sel.value = getActiveBike().id;
+  const b = getActiveBike();
+  $('activeBikeSummary').textContent = `${b.make} ${b.model}${b.year ? ' ' + b.year : ''} · ${b.cc || '?'} cc${b.nickname ? ' — "' + b.nickname + '"' : ''}`;
+}
+
+function renderCatalog() {
+  const q = ($('bikeSearch').value || '').trim().toLowerCase();
+  const list = CATALOG.filter(i => !q || `${i.make} ${i.model} ${i.cc}`.toLowerCase().includes(q));
+  const box = $('catalogList');
+  box.innerHTML = '';
+  if (!list.length) { box.innerHTML = `<div class="hint">${escapeHtml(getDict().catalogEmpty)}</div>`; return; }
+  list.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'catalog-item';
+    btn.innerHTML = `<strong>${escapeHtml(item.make)} ${escapeHtml(item.model)}</strong><span>${item.cc} cc · ${escapeHtml(getDict().useModel)}</span>`;
+    btn.onclick = () => {
+      $('bikeEditId').value = ''; $('bikeMake').value = item.make; $('bikeModel').value = item.model;
+      $('bikeCc').value = item.cc; $('bikeNickname').value = `${item.make} ${item.model}`;
+      $('cancelBikeEditBtn').classList.add('hidden'); applyI18n(); $('bikeMake').focus();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function renderBikes() {
+  const box = $('bikesList'), active = getActiveBike(), d = getDict();
+  box.innerHTML = '';
+  state.bikes.forEach(b => {
+    const safeId = escapeAttr(b.id);
+    const count = getRecords(b.id).length, isActive = b.id === active.id;
+    const div = document.createElement('div');
+    div.className = `bike-card ${isActive ? 'active-bike' : ''}`;
+    div.innerHTML = `<div class="entryhead"><span>${escapeHtml(b.nickname || (b.make + ' ' + b.model))}</span><span class="tag ${isActive ? 'ok' : ''}">${isActive ? escapeHtml(d.activeTag) : escapeHtml(count + ' ' + d.recordsCount)}</span></div>
+      <p class="hint">${escapeHtml(b.make)} ${escapeHtml(b.model)} · ${escapeHtml(b.year || '—')} · ${escapeHtml(b.cc || '—')} cc · ${escapeHtml(count + ' ' + d.recordsCount)}</p>
+      <div class="actions">${!isActive ? `<button type="button" data-select-bike="${safeId}">${escapeHtml(d.selectBike)}</button>` : ''}<button type="button" data-edit-bike="${safeId}">${escapeHtml(d.edit)}</button><button type="button" class="del" data-del-bike="${safeId}">${escapeHtml(d.del)}</button></div>`;
+    box.appendChild(div);
+  });
+  box.querySelectorAll('[data-select-bike]').forEach(btn => btn.onclick = () => {
+    state.activeBikeId = btn.dataset.selectBike;
+    resetEntryForm();
+    saveState(); render();
+  });
+  box.querySelectorAll('[data-edit-bike]').forEach(btn => btn.onclick = () => {
+    const b = state.bikes.find(x => x.id === btn.dataset.editBike); if (!b) return;
+    $('bikeEditId').value = b.id; $('bikeMake').value = b.make || ''; $('bikeModel').value = b.model || '';
+    $('bikeYear').value = b.year || ''; $('bikeCc').value = b.cc || ''; $('bikeNickname').value = b.nickname || '';
+    $('cancelBikeEditBtn').classList.remove('hidden'); applyI18n(); $('bikeMake').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  box.querySelectorAll('[data-del-bike]').forEach(btn => btn.onclick = () => {
+    if (state.bikes.length <= 1) return showToast(d.cannotDelLast);
+    if (!confirm(d.confirmDelBike)) return;
+    const id = btn.dataset.delBike;
+    state.bikes = state.bikes.filter(x => x.id !== id); delete state.recordsByBike[id];
+    if (state.activeBikeId === id) state.activeBikeId = state.bikes[0].id;
+    saveState(); render();
+  });
+}
+
+function resetEntryForm() {
+  $('entryForm').reset();
+  $('editId').value = '';
+  $('editOriginalCurrency').value = '';
+  $('editNotice').classList.add('hidden');
+  $('cancelEntryEditBtn').classList.add('hidden');
+  $('date').value = getLocalDateString();
+}
+
+function render() {
+  applyI18n(); renderSelectors(); renderCatalog(); renderBikes();
+  const reg = getRegion(), d = getDict(), records = getRecords();
+  const calcs = records.map(r => ({ r, c: calcEntry(r) }));
+
+  const fuelByCur = {}, grossByCur = {}, dNetByCur = {}, dHoursByCur = {}, distByCur = {};
+  let totalDist = 0, totalVol = 0;
+
+  calcs.forEach(({ r, c }) => {
+    const cur = c.currency;
+    fuelByCur[cur] = (fuelByCur[cur] || 0) + c.fuel;
+    grossByCur[cur] = (grossByCur[cur] || 0) + c.earnings;
+    distByCur[cur] = (distByCur[cur] || 0) + c.dist;
+    totalDist += c.dist;
+    totalVol += c.vol;
+    if (r.type === 'delivery') {
+      dNetByCur[cur] = (dNetByCur[cur] || 0) + c.net;
+      dHoursByCur[cur] = (dHoursByCur[cur] || 0) + c.hours;
+    }
+  });
+
+  const netHourByCur = {};
+  Object.keys(dNetByCur).forEach(cur => {
+    if ((dHoursByCur[cur] || 0) > 0) netHourByCur[cur] = dNetByCur[cur] / dHoursByCur[cur];
+  });
+  const costDistByCur = {};
+  Object.keys(fuelByCur).forEach(cur => {
+    if ((distByCur[cur] || 0) > 0) costDistByCur[cur] = fuelByCur[cur] / distByCur[cur];
+  });
+
+  let avgEffText = '—';
+  if (totalDist > 0 && totalVol > 0) {
+    const effVal = reg.eff === 'mpg' ? convertDist(totalDist, reg.dist, 'mi') / convertVol(totalVol, reg.vol, 'gal') : totalDist / totalVol;
+    avgEffText = `${effVal.toFixed(1)} ${reg.eff}`;
+  }
+
+  $('totalFuel').textContent = formatMoneyMap(fuelByCur);
+  $('totalNet').textContent = formatMoneyMap(dNetByCur);
+  $('totalKm').textContent = `${totalDist.toLocaleString(reg.locale, { maximumFractionDigits: 1 })} ${reg.dist}`;
+  $('avgKmL').textContent = avgEffText;
+  $('netHour').textContent = formatMoneyMap(netHourByCur, '/h');
+  $('costKm').textContent = formatMoneyMap(costDistByCur, '/' + reg.dist);
+  $('gross').textContent = formatMoneyMap(grossByCur);
+  $('fuelSum').textContent = formatMoneyMap(fuelByCur);
+
+  const box = $('entries'); box.innerHTML = '';
+  if (!records.length) { box.innerHTML = `<div class="empty">${d.noEntries}</div>`; return; }
+  [...records].sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach(r => {
+    const c = calcEntry(r), el = document.createElement('div'); el.className = 'entry';
+    const safeId = escapeAttr(r.id);
+    const dateFmt = new Date((r.date || getLocalDateString()) + 'T12:00:00').toLocaleDateString(reg.locale);
+    el.innerHTML = `<div class="entryhead"><span>${escapeHtml(dateFmt)}</span><span class="tag">${escapeHtml(typeLabelText(r.type))}</span></div>
+      <p class="hint">${escapeHtml(r.notes || '—')}</p>
+      <div class="entrygrid"><div><small>${escapeHtml(reg.dist.toUpperCase())}</small><b>${c.dist.toFixed(1)} ${escapeHtml(reg.dist)}</b></div><div><small>${escapeHtml(d.totalFuel.toUpperCase())}</small><b>${escapeHtml(formatMoney(c.fuel, c.currency))}</b></div><div><small>${escapeHtml(reg.eff.toUpperCase())}</small><b>${c.eff > 0 ? c.eff.toFixed(1) + ' ' + escapeHtml(reg.eff) : '—'}</b></div></div>
+      <div class="row"><div><small>${escapeHtml(d.netLabel)}</small><br><b style="color:#19865e">${escapeHtml(formatMoney(c.net, c.currency))}</b></div><div style="text-align:right"><small>${escapeHtml(formatHoursHM(c.hours))}</small><br><b>${escapeHtml(formatMoney(c.netHour, c.currency))}/h</b></div></div>
+      <div class="actions"><button type="button" data-edit="${safeId}">${escapeHtml(d.edit)}</button><button type="button" class="del" data-delete="${safeId}">${escapeHtml(d.del)}</button></div>`;
+    box.appendChild(el);
+  });
+  box.querySelectorAll('[data-edit]').forEach(btn => btn.onclick = () => editEntry(btn.dataset.edit));
+  box.querySelectorAll('[data-delete]').forEach(btn => btn.onclick = () => {
+    if (!confirm(d.confirmDelEntry)) return;
+    state.recordsByBike[state.activeBikeId] = getRecords().filter(x => x.id !== btn.dataset.delete);
+    saveState(); render();
+  });
+}
+
+function editEntry(id) {
+  const r = getRecords().find(x => x.id === id); if (!r) return;
+  const reg = getRegion(), d = getDict();
+  const origDist = r.unitDist || 'km';
+  const origVol = r.unitVol || 'L';
+  const origCur = r.currency || 'CLP';
+
+  $('editId').value = r.id;
+  $('editOriginalCurrency').value = origCur;
+  $('date').value = r.date || '';
+  $('type').value = mapLegacyType(r.type);
+  $('kmStart').value = Number(convertDist(r.kmStart, origDist, reg.dist).toFixed(2));
+  $('kmEnd').value = Number(convertDist(r.kmEnd, origDist, reg.dist).toFixed(2));
+  $('fuelCost').value = r.fuelCost ?? '';
+  $('liters').value = r.liters ? Number(convertVol(r.liters, origVol, reg.vol).toFixed(3)) : '';
+  $('priceL').value = r.priceL ? Number((num(r.priceL) * (origVol === reg.vol ? 1 : (origVol === 'L' ? L_PER_GAL_US : 1 / L_PER_GAL_US))).toFixed(2)) : '';
+  $('earnings').value = r.earnings ?? '';
+  $('hours').value = r.hours ?? '';
+  $('notes').value = r.notes ?? '';
+
+  $('editNotice').textContent = d.editNotice
+    .replace('{dist}', origDist).replace('{vol}', origVol).replace('{cur}', origCur)
+    .replace('{curDist}', reg.dist).replace('{curVol}', reg.vol);
+  $('editNotice').classList.remove('hidden');
+  $('cancelEntryEditBtn').classList.remove('hidden');
+
+  applyI18n();
+  switchTab('registro');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('cancelEntryEditBtn').onclick = () => { resetEntryForm(); applyI18n(); };
+
+$('entryForm').onsubmit = e => {
+  e.preventDefault(); const d = getDict(), reg = getRegion();
+  const parsedHours = parseHoursInput($('hours').value);
+  if (parsedHours === null) return showToast(d.errHours);
+  const kmStart = num($('kmStart').value), kmEnd = num($('kmEnd').value);
+  if (kmEnd < kmStart) return alert(d.errOdo);
+  const fuelCost = num($('fuelCost').value);
+  let liters = num($('liters').value); const priceL = num($('priceL').value);
+  if (liters === 0 && priceL > 0) liters = fuelCost / priceL;
+  const currencyToSave = $('editOriginalCurrency').value || reg.currency;
+  const entry = {
+    id: $('editId').value || String(Date.now()),
+    date: $('date').value,
+    type: $('type').value,
+    kmStart, kmEnd, fuelCost, liters, priceL,
+    earnings: num($('earnings').value),
+    hours: parsedHours,
+    notes: $('notes').value.trim(),
+    unitDist: reg.dist,
+    unitVol: reg.vol,
+    currency: currencyToSave
+  };
+  const list = getRecords(), idx = list.findIndex(x => x.id === entry.id);
+  if (idx >= 0) list[idx] = entry; else list.push(entry);
+  saveState(); resetEntryForm(); applyI18n(); showToast(d.savedEntry); render(); switchTab('historial');
+};
+
+$('bikeForm').onsubmit = e => {
+  e.preventDefault(); const reg = getRegion(), editId = $('bikeEditId').value;
+  const payload = {
+    id: editId || `bike-${Date.now()}`,
+    make: $('bikeMake').value.trim(),
+    model: $('bikeModel').value.trim(),
+    year: num($('bikeYear').value) || null,
+    cc: num($('bikeCc').value) || null,
+    nickname: $('bikeNickname').value.trim() || `${$('bikeMake').value.trim()} ${$('bikeModel').value.trim()}`,
+    unitDist: reg.dist, unitVol: reg.vol, currency: reg.currency
+  };
+  const idx = state.bikes.findIndex(b => b.id === payload.id);
+  if (idx >= 0) state.bikes[idx] = { ...state.bikes[idx], ...payload };
+  else { state.bikes.push(payload); state.recordsByBike[payload.id] = []; state.activeBikeId = payload.id; }
+  $('bikeForm').reset(); $('bikeEditId').value = ''; $('cancelBikeEditBtn').classList.add('hidden'); saveState(); render();
+};
+
+$('cancelBikeEditBtn').onclick = () => { $('bikeForm').reset(); $('bikeEditId').value = ''; $('cancelBikeEditBtn').classList.add('hidden'); applyI18n(); };
+$('bikeSearch').oninput = renderCatalog;
+$('headerBikeSelect').onchange = e => { state.activeBikeId = e.target.value; resetEntryForm(); saveState(); render(); };
+$('langSelect').onchange = e => { state.lang = e.target.value; saveState(); render(); };
+$('regionSelect').onchange = e => { state.region = e.target.value; saveState(); render(); };
+$('openBikesBtn').onclick = () => switchTab('motos');
+
+function switchTab(tab) {
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== tab));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+$('exportCsvBtn').onclick = () => {
+  const bike = getActiveBike(), reg = getRegion(), d = getDict(), records = getRecords();
+  const cols = d.csvCols;
+  const rows = records.map(r => {
+    const c = calcEntry(r);
+    const startD = convertDist(r.kmStart, r.unitDist || 'km', reg.dist);
+    const endD = convertDist(r.kmEnd, r.unitDist || 'km', reg.dist);
+    return [r.date, typeLabelText(r.type), startD.toFixed(2), endD.toFixed(2), `${c.dist.toFixed(2)} ${reg.dist}`, c.currency, r.fuelCost, `${c.vol.toFixed(3)} ${reg.vol}`, `${c.eff.toFixed(2)} ${reg.eff}`, r.earnings, formatHoursHM(r.hours), c.net.toFixed(2), r.notes];
+  });
+  const content = [cols, ...rows].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\n');
+  const slug = (bike.nickname || bike.model || 'moto').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  download(new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8;' }), `${d.csvPrefix}-${slug}.csv`);
+};
+$('backupJsonBtn').onclick = () => {
+  const d = getDict();
+  download(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'MotoControl', activeBikeId: state.activeBikeId, bikes: state.bikes, recordsByBike: state.recordsByBike }, null, 2)], { type: 'application/json' }), `${d.jsonPrefix}.json`);
+};
+
+$('date').value = getLocalDateString();
 render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 </script>
-</body></html>
+</body>
+</html>
