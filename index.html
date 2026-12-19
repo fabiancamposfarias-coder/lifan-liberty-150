@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lifan 150">
+<link rel="manifest" href="manifest.json">
+<title>Lifan Liberty 150</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#17231f;--muted:#718078;--green:#19865e;--mint:#e7f7ef;--red:#d84b5b;--line:#e1e9e5;--navy:#10251f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:28px}
+header{background:var(--navy);color:#fff;padding:24px 18px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800}.sub{color:#b7c9c0;font-size:14px;margin-top:4px}.pill{background:#d8f7e7;color:#176b4a;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700}
+nav{display:flex;gap:8px;padding:14px 14px 0}nav button{flex:1;border:0;border-radius:12px;background:#e6ece9;color:#53635b;padding:12px 5px;font-weight:700;font-size:13px}nav button.active{background:var(--green);color:#fff}
+main{max-width:700px;margin:auto;padding:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #183d2b08}
+h2{font-size:19px;margin:0 0 16px}h3{font-size:15px;margin:0 0 12px;color:#405047}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;color:#53635b;margin-bottom:6px}
+input,select{width:100%;border:1px solid var(--line);border-radius:13px;background:#f8faf9;padding:13px 12px;font:inherit;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid #9cddbd;border-color:var(--green)}
+.section{background:#f5faf7;border:1px solid #dcebe2;padding:13px;border-radius:17px;margin:12px 0}
+.btn{border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{background:var(--green);color:#fff;width:100%}.secondary{background:#eaf3ee;color:#1b6949}.danger{background:#fff0f1;color:#b52c40}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#1b2e27;color:white;border-radius:17px;padding:14px}.stat small{display:block;color:#afc1b8;font-size:12px}.stat strong{display:block;font-size:22px;margin-top:7px}.stat.green strong{color:#71dfa8}.stat.red strong{color:#ff8792}
+.hint{font-size:12px;color:var(--muted);line-height:1.45}.entry{border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}.entryhead{display:flex;justify-content:space-between;gap:8px;font-weight:800}.tag{background:#eef3f0;border-radius:20px;padding:5px 9px;font-size:12px;color:#52635a}.entrygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f7f9f8;border-radius:12px;padding:10px;margin:12px 0;text-align:center}.entrygrid small{display:block;color:var(--muted);font-size:11px}.entrygrid b{display:block;margin-top:4px;font-size:14px}.actions{display:flex;gap:8px;justify-content:flex-end}.actions button{border:0;background:transparent;color:var(--green);font-weight:700;padding:8px}.empty{padding:25px 12px;text-align:center;color:var(--muted);background:#f7faf8;border-radius:14px}
+.hidden{display:none!important}.notice{background:#fff8e5;border:1px solid #f5df9c;border-radius:13px;padding:12px;color:#76511a;font-size:13px;line-height:1.45}
+@media(max-width:390px){.grid{gap:8px}.panel{padding:14px}.stat strong{font-size:19px}nav button{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🛵 Lifan Liberty 150</div><div class="sub">Control de bencina & Uber Eats</div></div><span class="pill">● Activo</span></div></header>
+<nav><button class="active" data-tab="registro">⛽ Registrar</button><button data-tab="historial">📊 Historial</button><button data-tab="resumen">💰 Resumen</button></nav>
+<main>
+<section id="registro">
+<div class="panel">
+<h2>📝 Registro de jornada</h2>
+<form id="entryForm">
+<input type="hidden" id="editId">
+<div class="grid">
+<div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div>
+<div class="field"><label for="type">Tipo de uso</label><select id="type"><option>Uber Eats / Delivery</option><option>Uso personal</option><option>Otro trabajo</option></select></div>
+</div>
+<div class="section">
+<h3>Distancia recorrida (odómetro)</h3>
+<div class="grid">
+<div class="field"><label for="kmStart">Km inicial</label><input id="kmStart" type="number" min="0" step="0.1" placeholder="Ej. 15250" required></div>
+<div class="field"><label for="kmEnd">Km final</label><input id="kmEnd" type="number" min="0" step="0.1" placeholder="Ej. 15306" required></div>
+</div></div>
+<div class="grid">
+<div class="field"><label for="fuelCost">Bencina gastada ($)</label><input id="fuelCost" type="number" min="0" step="1" placeholder="Ej. 6000" required></div>
+<div class="field"><label for="liters">Litros cargados (L)</label><input id="liters" type="number" min="0" step="0.01" placeholder="Ej. 4.5"></div>
+</div>
+<div class="field"><label for="priceL">Precio por litro ($/L), si no sabes los litros</label><input id="priceL" type="number" min="0" step="1" placeholder="Ej. 1333"></div>
+<div class="section">
+<h3>🛵 Datos de la jornada (delivery)</h3>
+<div class="grid">
+<div class="field"><label for="earnings">Ganancia bruta ($)</label><input id="earnings" type="number" min="0" step="1" placeholder="Ej. 33976"></div>
+<div class="field"><label for="hours">Horas conectado</label><input id="hours" type="number" min="0" step="0.25" placeholder="Ej. 5"></div>
+</div></div>
+<div class="field"><label for="notes">Observaciones (opcional)</label><input id="notes" maxlength="180" placeholder="Ej. 5 horas después del trabajo, tráfico..."></div>
+<button class="btn primary" type="submit" id="saveBtn">Guardar jornada</button>
+<p class="hint">Consejo: para medir el rendimiento con más precisión, registra el consumo usando el mismo criterio de llenado del estanque. La app calcula los datos con los litros que ingreses.</p>
+</form></div></section>
+<section id="historial" class="hidden">
+<div class="panel"><h2>📊 Resumen acumulado</h2><div class="cards">
+<div class="stat red"><small>Total bencina registrada</small><strong id="totalFuel">$0</strong></div>
+<div class="stat green"><small>Ganancia neta delivery</small><strong id="totalNet">$0</strong></div>
+<div class="stat"><small>Distancia registrada</small><strong id="totalKm">0 km</strong></div>
+<div class="stat"><small>Rendimiento promedio</small><strong id="avgKmL">—</strong></div>
+</div><div class="row" style="margin-top:14px"><button class="btn secondary" id="export">⬇ Exportar CSV</button><button class="btn danger" id="backup">Copia JSON</button></div></div>
+<div class="panel"><h2>Historial de jornadas</h2><div id="entries"></div></div>
+</section>
+<section id="resumen" class="hidden">
+<div class="panel"><h2>💰 ¿Está siendo rentable?</h2><div class="cards">
+<div class="stat green"><small>Ganancia neta por hora</small><strong id="netHour">$0</strong></div>
+<div class="stat"><small>Costo promedio por km</small><strong id="costKm">$0</strong></div>
+<div class="stat"><small>Ganancia bruta</small><strong id="gross">$0</strong></div>
+<div class="stat red"><small>Gasto en bencina</small><strong id="fuelSum">$0</strong></div>
+</div><p class="hint" style="margin-top:14px">La ganancia neta aquí descuenta únicamente la bencina registrada. Todavía no descuenta aceite, mantenciones, neumáticos ni desgaste.</p></div>
+<div class="notice">🔒 Tus registros se guardan en este navegador del iPhone. No se envían a una cuenta ni a un servidor. Exporta una copia periódicamente y antes de cambiar de teléfono.</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n||0);
+const num=n=>Number(n)||0;
+let records=JSON.parse(localStorage.getItem('lifan150_records')||'[]');
+$('date').value=new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem('lifan150_records',JSON.stringify(records));render()}
+function calc(r){const km=Math.max(0,r.kmEnd-r.kmStart);const liters=r.liters>0?r.liters:(r.priceL>0?r.fuelCost/r.priceL:0);return {km,liters,kmL:liters>0?km/liters:0,net:r.earnings-r.fuelCost,costKm:km>0?r.fuelCost/km:0,netHour:r.hours>0?(r.earnings-r.fuelCost)/r.hours:0}}
+function render(){
+ const totalFuel=records.reduce((s,r)=>s+r.fuelCost,0),gross=records.reduce((s,r)=>s+r.earnings,0),km=records.reduce((s,r)=>s+calc(r).km,0),liters=records.reduce((s,r)=>s+calc(r).liters,0),hours=records.reduce((s,r)=>s+r.hours,0);
+ const delivery=records.filter(r=>r.type==='Uber Eats / Delivery');
+ const dGross=delivery.reduce((s,r)=>s+r.earnings,0),dFuel=delivery.reduce((s,r)=>s+r.fuelCost,0),dHours=delivery.reduce((s,r)=>s+r.hours,0);
+ $('totalFuel').textContent=money(totalFuel);$('totalNet').textContent=money(dGross-dFuel);$('totalKm').textContent=km.toLocaleString('es-CL',{maximumFractionDigits:1})+' km';$('avgKmL').textContent=liters>0?(km/liters).toFixed(1).replace('.',',')+' km/L':'—';
+ $('netHour').textContent=money(dHours>0?(dGross-dFuel)/dHours:0);$('costKm').textContent=money(km>0?totalFuel/km:0);$('gross').textContent=money(gross);$('fuelSum').textContent=money(totalFuel);
+ const box=$('entries');box.innerHTML='';
+ if(!records.length){box.innerHTML='<div class="empty">Todavía no hay jornadas guardadas.<br>Registra tu primera salida en la pestaña Registrar.</div>';return}
+ [...records].sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const c=calc(r),el=document.createElement('div');el.className='entry';el.innerHTML=`<div class="entryhead"><span>${new Date(r.date+'T12:00:00').toLocaleDateString('es-CL')}</span><span class="tag">${r.type}</span></div><p class="hint">${escapeHtml(r.notes||'Sin observaciones')}</p><div class="entrygrid"><div><small>DISTANCIA</small><b>${c.km.toFixed(1)} km</b></div><div><small>BENCINA</small><b>${money(r.fuelCost)}</b></div><div><small>CONSUMO</small><b>${c.kmL?c.kmL.toFixed(1)+' km/L':'—'}</b></div></div><div class="row"><div><small>Ganancia neta</small><br><b style="color:#19865e">${money(c.net)}</b></div><div style="text-align:right"><small>${r.hours} horas</small><br><b>${money(c.netHour)}/h</b></div></div><div class="actions"><button data-edit="${r.id}">✏️ Editar</button><button data-delete="${r.id}" style="color:#c43b4c">🗑 Eliminar</button></div>`;box.appendChild(el)});
+ box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar esta jornada?')){records=records.filter(r=>r.id!==b.dataset.delete);save()}});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('entryForm').onsubmit=e=>{e.preventDefault();const r={id:$('editId').value||String(Date.now()),date:$('date').value,type:$('type').value,kmStart:num($('kmStart').value),kmEnd:num($('kmEnd').value),fuelCost:num($('fuelCost').value),liters:num($('liters').value),priceL:num($('priceL').value),earnings:num($('earnings').value),hours:num($('hours').value),notes:$('notes').value.trim()};
+ if(r.kmEnd<r.kmStart){alert('El kilometraje final no puede ser menor que el inicial.');return}
+ if(r.liters===0&&r.priceL>0)r.liters=r.fuelCost/r.priceL;
+ const i=records.findIndex(x=>x.id===r.id);if(i>=0)records[i]=r;else records.push(r);save();$('entryForm').reset();$('editId').value='';$('date').value=new Date().toISOString().slice(0,10);$('saveBtn').textContent='Guardar jornada';switchTab('historial');};
+function edit(id){const r=records.find(x=>x.id===id);if(!r)return;['date','type','kmStart','kmEnd','fuelCost','liters','priceL','earnings','hours','notes'].forEach(k=>$(k).value=r[k]??'');$('editId').value=r.id;$('saveBtn').textContent='Actualizar jornada';switchTab('registro');window.scrollTo(0,0)}
+function switchTab(tab){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function csv(){const cols=['Fecha','Tipo','Km inicial','Km final','Distancia km','Bencina CLP','Litros','Rendimiento km/L','Ganancia bruta','Horas','Ganancia neta','Observaciones'];const rows=records.map(r=>{const c=calc(r);return [r.date,r.type,r.kmStart,r.kmEnd,c.km,r.fuelCost,c.liters,c.kmL.toFixed(2),r.earnings,r.hours,c.net,r.notes]});const content=[cols,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'});download(blob,'lifan-registros.csv')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('export').onclick=csv;$('backup').onclick=()=>download(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),'respaldo-lifan.json');
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

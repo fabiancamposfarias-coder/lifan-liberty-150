@@ -1,0 +1,22 @@
+LIFAN LIBERTY 150 — APP WEB
+
+Incluye:
+- Registro de jornadas, kilometraje, bencina, litros, ganancias y horas.
+- Cálculos automáticos y resumen.
+- Historial con edición y eliminación.
+- Exportación CSV y copia JSON.
+- Almacenamiento local en el navegador.
+
+PARA INSTALAR EN IPHONE:
+1. Publica estos archivos en un alojamiento HTTPS estático (por ejemplo, GitHub Pages).
+2. Abre la dirección HTTPS en Safari del iPhone.
+3. Pulsa Compartir (cuadrado con flecha hacia arriba).
+4. Baja y elige "Añadir a pantalla de inicio".
+5. Confirma con "Añadir".
+
+IMPORTANTE:
+- Los datos se guardan en el almacenamiento local de Safari de ese iPhone.
+- No borres los datos/datos de sitios web de Safari si quieres conservarlos.
+- Exporta regularmente una copia JSON desde la pestaña Historial.
+- El CSV se puede abrir con Excel.
+- La cifra de rendimiento depende de los litros reales que registres. Para medir correctamente el consumo, usa un método consistente de llenado del estanque.
